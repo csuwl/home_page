@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王磊 | AI爱好者 & 开发者</title>
+    <meta name="description" content="王磊的个人主页 - AI爱好者、开发者">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out',
+                        'fade-in-up-delay-1': 'fadeInUp 0.8s ease-out 0.1s both',
+                        'fade-in-up-delay-2': 'fadeInUp 0.8s ease-out 0.2s both',
+                        'fade-in-up-delay-3': 'fadeInUp 0.8s ease-out 0.3s both',
+                        'fade-in-up-delay-4': 'fadeInUp 0.8s ease-out 0.4s both',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-in-left': 'slideInLeft 0.6s ease-out',
+                        'slide-in-right': 'slideInRight 0.6s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1e3a5f);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .skill-tag {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(96, 165, 250, 0.2);
+        }
+        
+        .social-link {
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+        
+        .project-image {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .avatar-glow {
+            box-shadow: 0 0 60px rgba(96, 165, 250, 0.4);
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+        }
+        
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: #60a5fa;
+            top: -100px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .orb-2 {
+            width: 200px;
+            height: 200px;
+            background: #a78bfa;
+            bottom: 100px;
+            left: -50px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: #f472b6;
+            bottom: -100px;
+            right: 20%;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white font-sans overflow-x-hidden">
+    <!-- Background Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 min-h-screen">
+        <!-- Header / Hero Section -->
+        <header class="container mx-auto px-4 py-12 md:py-20">
+            <nav class="flex justify-between items-center mb-16 animate-fade-in-up">
+                <div class="text-xl font-semibold text-gradient">WL</div>
+                <div class="flex gap-6">
+                    <a href="#about" class="text-gray-400 hover:text-white transition-colors">关于</a>
+                    <a href="#projects" class="text-gray-400 hover:text-white transition-colors">项目</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors">联系</a>
+                </div>
+            </nav>
+
+            <!-- Hero Content -->
+            <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
+                <!-- Avatar -->
+                <div class="relative mb-8 animate-fade-in-up-delay-1">
+                    <div class="w-40 h-40 md:w-48 md:h-48 rounded-full avatar-glow overflow-hidden border-4 border-white/20 animate-float">
+                        <div class="w-full h-full bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 flex items-center justify-center text-6xl font-bold">
+                            磊
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-green-500 rounded-full border-4 border-slate-900 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Name -->
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 animate-fade-in-up-delay-2">
+                    <span class="text-gradient">王磊</span>
+                </h1>
+
+                <!-- Title -->
+                <p class="text-xl md:text-2xl text-gray-300 mb-6 animate-fade-in-up-delay-2">
+                    AI爱好者 · 开发者
+                </p>
+
+                <!-- Bio -->
+                <p class="text-gray-400 text-lg max-w-xl mb-8 animate-fade-in-up-delay-3 leading-relaxed">
+                    热衷于探索人工智能的无限可能，专注于构建优雅的解决方案。
+                    相信代码可以改变世界，致力于用技术创造价值。
+                </p>
+
+                <!-- Social Links -->
+                <div class="flex gap-4 animate-fade-in-up-delay-4">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" 
+                       class="social-link glass-card p-4 rounded-2xl hover:bg-white/10">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                       class="social-link glass-card p-4 rounded-2xl hover:bg-white/10">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:contact@example.com"
+                       class="social-link glass-card p-4 rounded-2xl hover:bg-white/10">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Skills Section -->
+        <section id="about" class="container mx-auto px-4 py-20">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+                    <span class="text-gradient">技能专长</span>
+                </h2>
+                
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        🤖 人工智能
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        🐍 Python
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        ⚛️ React
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        📘 TypeScript
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        🟢 Node.js
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        🗄️ 数据库
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        ☁️ 云服务
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        🔧 DevOps
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        📊 数据分析
+                    </span>
+                    <span class="skill-tag glass-card px-6 py-3 rounded-full text-sm font-medium">
+                        🎨 UI/UX
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="container mx-auto px-4 py-20">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+                    <span class="text-gradient">项目展示</span>
+                </h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Project 1 -->
+                    <div class="project-card glass-card rounded-3xl overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <div class="project-image w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                                <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">AI 智能助手</h3>
+                            <p class="text-gray-400 text-sm mb-4">基于大语言模型的智能对话系统，支持多轮对话和上下文理解。</p>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">Python</span>
+                                <span class="text-xs bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full">LLM</span>
+                                <span class="text-xs bg-green-500/20 text-green-400 px-3 py-1 rounded-full">FastAPI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card glass-card rounded-3xl overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <div class="project-image w-full h-full bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                                <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">数据可视化平台</h3>
+                            <p class="text-gray-400 text-sm mb-4">交互式数据可视化工具，支持多种图表类型和实时数据更新。</p>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">React</span>
+                                <span class="text-xs bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full">D3.js</span>
+                                <span class="text-xs bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">TypeScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card glass-card rounded-3xl overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <div class="project-image w-full h-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                                <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">移动端应用</h3>
+                            <p class="text-gray-400 text-sm mb-4">跨平台移动应用，提供流畅的用户体验和原生性能。</p>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">React Native</span>
+                                <span class="text-xs bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full">Redux</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card glass-card rounded-3xl overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <div class="project-image w-full h-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
+                                <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">机器学习平台</h3>
+                            <p class="text-gray-400 text-sm mb-4">端到端机器学习工作流平台，从数据处理到模型部署。</p>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">Python</span>
+                                <span class="text-xs bg-orange-500/20 text-orange-400 px-3 py-1 rounded-full">PyTorch</span>
+                                <span class="text-xs bg-red-500/20 text-red-400 px-3 py-1 rounded-full">MLflow</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card glass-card rounded-3xl overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <div class="project-image w-full h-full bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center">
+                                <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">云原生服务</h3>
+                            <p class="text-gray-400 text-sm mb-4">微服务架构设计，支持容器化部署和自动扩缩容。</p>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">Kubernetes</span>
+                                <span class="text-xs bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">Docker</span>
+                                <span class="text-xs bg-green-500/20 text-green-400 px-3 py-1 rounded-full">Go</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="project-card glass-card rounded-3xl overflow-hidden">
+                        <div class="h-48 overflow-hidden">
+                            <div class="project-image w-full h-full bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center">
+                                <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">开源工具集</h3>
+                            <p class="text-gray-400 text-sm mb-4">开发者效率工具集合，提升日常开发体验。</p>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="text-xs bg-gray-500/20 text-gray-400 px-3 py-1 rounded-full">CLI</span>
+                                <span class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">Node.js</span>
+                                <span class="text-xs bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full">Open Source</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container mx-auto px-4 py-20">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    <span class="text-gradient">联系我</span>
+                </h2>
+                <p class="text-gray-400 mb-8">有想法或合作机会？随时联系我！</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="mailto:contact@example.com" 
+                       class="glass-card px-8 py-4 rounded-2xl font-medium hover:bg-white/10 transition-all hover:scale-105 inline-flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        发送邮件
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                       class="glass-card px-8 py-4 rounded-2xl font-medium hover:bg-white/10 transition-all hover:scale-105 inline-flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="container mx-auto px-4 py-8 text-center text-gray-500">
+            <div class="glass-card rounded-2xl py-6 px-8 max-w-md mx-auto">
+                <p class="text-sm">© 2026 王磊. 用 ❤️ 和代码构建</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
